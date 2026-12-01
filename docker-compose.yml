@@ -1,0 +1,44 @@
+services:
+  disaster-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: disaster-assessment-system:1.0.0
+    container_name: disaster-assessment-pipeline
+    command:
+      - "--config"
+      - "configs/default.yaml"
+      - "--data-dir"
+      - "/app/data/sample"
+      - "--output-dir"
+      - "/app/outputs/sample"
+      - "--profile"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    environment:
+      - DISASTER_LOG_LEVEL=INFO
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+
+  disaster-viewer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: disaster-assessment-system:1.0.0
+    container_name: disaster-assessment-viewer
+    entrypoint: ["python", "-c"]
+    command:
+      - "from disaster_system.api_or_ui import create_mission_server; s = create_mission_server('/app/outputs/sample', host='0.0.0.0', port=8080); s.serve_forever()"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./outputs:/app/outputs:ro
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

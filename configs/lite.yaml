@@ -1,0 +1,104 @@
+# Lite Mode Configuration for Raspberry Pi / Jetson Nano / CPU-only low-spec edge devices
+system:
+  mode: "lite"
+  offline_only: true
+  enable_llm_explanations: false
+  max_agent_retries: 1
+  retry_backoff_seconds: 0.1
+  default_language: "en"
+
+security:
+  max_video_size_mb: 250.0
+  max_video_duration_seconds: 900.0
+  max_raster_size_mb: 100.0
+  max_geojson_size_mb: 25.0
+  max_csv_size_mb: 25.0
+  max_json_size_mb: 10.0
+  max_upload_size_mb: 15.0
+  rate_limit_requests_per_minute: 30
+  allowed_origins:
+    - "http://127.0.0.1:8080"
+    - "http://localhost:8080"
+
+camera:
+  image_width: 1280
+  image_height: 720
+  focal_length_mm: 24.0
+  sensor_width_mm: 13.2
+  sensor_height_mm: 7.425
+  fx: 2327.272727
+  fy: 2327.272727
+  cx: 640.0
+  cy: 360.0
+  distortion_coeffs: [-0.02, 0.005, 0.0001, -0.0001, 0.0]
+  gimbal_mode: "body_relative"
+
+georeferencing:
+  min_altitude_agl_m: 5.0
+  max_altitude_agl_m: 1500.0
+  min_depression_deg: 5.0
+  max_interpolation_gap_seconds: 5.0
+  default_gnss_sigma_m: 1.5
+  default_altitude_sigma_m: 1.0
+  default_attitude_sigma_deg: 0.5
+  target_mean_error_m: 10.0
+
+detection:
+  backend: "edge_lite"
+  onnx_model_path: null
+  input_width: 416
+  input_height: 256
+  frame_skip: 3
+  confidence_threshold: 0.35
+  nms_iou_threshold: 0.45
+  max_detections_per_frame: 50
+  target_classes:
+    - "person"
+    - "vehicle"
+    - "building"
+
+tracking:
+  high_conf_threshold: 0.50
+  low_conf_threshold: 0.20
+  iou_match_threshold: 0.25
+  max_lost_frames: 10
+  min_track_hits: 1
+
+change_detection:
+  sensor_type: "optical"
+  ndwi_threshold: 0.08
+  rgb_water_index_threshold: 0.05
+  sar_water_threshold_db: -15.0
+  min_flood_polygon_area_m2: 300.0
+  morphology_kernel_size: 3
+  equal_area_crs: "EPSG:6933"
+
+damage_assessment:
+  building_buffer_high_m: 0.0
+  building_buffer_medium_m: 35.0
+  road_intersection_buffer_m: 2.0
+  critical_facility_bonus_m: 150.0
+
+prioritization:
+  weights:
+    people_at_risk: 0.40
+    vulnerability: 0.25
+    accessibility_penalty: 0.20
+    critical_facility_proximity: 0.15
+  high_priority_threshold: 0.65
+  medium_priority_threshold: 0.35
+  max_priority_zones: 8
+  cluster_radius_m: 45.0
+
+response_planning:
+  default_road_speed_kmh: 35.0
+  boat_speed_kmh: 18.0
+  max_route_snap_distance_m: 500.0
+  require_human_approval: true
+
+visualization:
+  annotate_video: true
+  video_codec: "mp4v"
+  font_scale: 0.60
+  overlay_alpha: 0.25
+  max_annotated_frames: 1500

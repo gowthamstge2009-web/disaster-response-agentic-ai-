@@ -1,0 +1,17 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+data/
+outputs/
+*.mp4
+*.avi
+*.onnx
+.env
+.env.*
+!.env.example
